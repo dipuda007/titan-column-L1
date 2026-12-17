@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy>=1.11
+numba>=0.60
+pyyaml
+h5py
+pillow
