@@ -48,9 +48,27 @@ def edmore_root() -> Path:
         cands.insert(1, str(_ed.root()))
     except Exception:                          # noqa: BLE001
         pass
+    # EDMORE preinstalled elsewhere: find it through its importable packages or the Python path
+    try:
+        import importlib.util
+        for mod, up in (("tem_twin3", 3), ("edmore_emtwin", 2), ("emtwin", 3)):
+            spec = importlib.util.find_spec(mod)
+            if spec is not None and spec.origin:
+                cands.append(str(Path(spec.origin).resolve().parents[up]))
+    except Exception:                          # noqa: BLE001
+        pass
+    for e in sys.path:
+        pe = Path(e or ".")
+        if pe.name in ("emtwin", "talos-twin", "sem-twin") and pe.parent.name == "vendor":
+            cands.append(str(pe.parent.parent))
+    cands += [str(Path(c) / d) for c in (Path.cwd(), Path.home(), Path("/opt"), Path("/workspace"), Path("/workspaces"))
+              for d in ("EDMORE", "edmore")]
     for c in cands:
-        if c and (Path(c) / "vendor" / "emtwin" / "edmore_emtwin.py").is_file():
-            return Path(c).resolve()
+        try:
+            if c and (Path(c) / "vendor" / "emtwin" / "edmore_emtwin.py").is_file():
+                return Path(c).resolve()
+        except OSError:
+            pass
     raise ImportError("EDMORE not found: set the EDMORE environment variable")
 
 

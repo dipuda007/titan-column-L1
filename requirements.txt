@@ -1,6 +1,7 @@
+# Tested with Python 3.12. numpy and the other packages EDMORE uses are left unpinned on purpose.
 numpy>=2.0
-scipy>=1.11
-numba>=0.60
+scipy==1.18.1
+numba==0.68.1
 pyyaml
 h5py
 pillow
