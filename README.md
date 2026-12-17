@@ -12,7 +12,7 @@
 ![Runtime](https://img.shields.io/badge/runtime-41--83%20min%20of%2090-f47230)
 ![License](https://img.shields.io/badge/license-Apache--2.0-666666)
 
-**🎬 [Watch the 2-minute video](VIDEO_LINK)** · 📄 [Full report](SUMMARY.md) · ▶️ [Run it](#%EF%B8%8F-run)
+**🎬 [Watch the 2-minute video](VIDEO_LINK)** · 📄 [Report (PDF)](REPORT.pdf) · 📝 [Report (web)](SUMMARY.md) · ▶️ [Run it](#%EF%B8%8F-run)
 
 </div>
 
