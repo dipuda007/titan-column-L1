@@ -16,7 +16,6 @@ quantities.
 from __future__ import annotations
 
 import math
-import os
 
 import numpy as np
 from scipy.optimize import least_squares
@@ -98,10 +97,6 @@ def _sample_pts(n_ring=(12, 18, 24), radii=(0.4, 0.8, 1.15)):
 
 
 SAMPLE_U = _sample_pts()          # in units of the disc radius (u-space of the illumination disc)
-if os.environ.get("TITAN_NODES") == "uniform":     # area-uniform nodes inside the disc (experiment)
-    SAMPLE_U = _sample_pts((6, 12, 18, 24), (0.25, 0.5, 0.75, 1.0))
-elif os.environ.get("TITAN_NODES") == "uniform2":
-    SAMPLE_U = _sample_pts((6, 12, 18, 24, 30), (0.2, 0.4, 0.6, 0.8, 1.0))
 
 
 class SettingMaps:
@@ -278,7 +273,7 @@ def map_distortion(maps):
     return abs(math.log(max(ms, 1e-300) / max(mt, 1e-300)))
 
 
-SS_MAX = int(os.environ.get("TITAN_SS", "4"))      # sub-pixels per binned pixel: 4 instead of 8 changes the fitted A by <~0.1 sigma, 2-4x faster
+SS_MAX = 4      # sub-pixels per binned pixel: 4 instead of 8 changes the fitted A by <~0.1 sigma, 2-4x faster
 
 
 class ImageFit:

@@ -49,17 +49,17 @@ SIGMA_INFLATE = 1.5          # calibration of the reported sigma (to be tuned on
 # systematic floors in units of the prior sigma (the residual bias of the fit, mostly a common shift of the lens
 # z's, is not in the statistical covariance): sigma = sqrt((k s_stat)^2 + (f p)^2), tuned on practice seeds
 SIGMA_FLOOR = {("lens", "z_mm"): 0.25, ("defl", "z_mm"): 0.15, "other": 0.05}
-ANDERSON = os.environ.get("TITAN_ANDERSON", "1") == "1"
-USE_SEC = os.environ.get("TITAN_SEC", "1") == "1"
-SEC_R_FULL = float(os.environ.get("TITAN_SECR", "1.0"))   # secant disc radius in full-disc rounds
-SEC_FIRST = os.environ.get("TITAN_SEC1", "1") == "1"    # secant also in round 1 (inner disc)
-CUT_FULL = float(os.environ.get("TITAN_CUT", "0.10"))     # full-disc distortion cut
-SOFT_D = float(os.environ.get("TITAN_SOFT", "0.10"))         # >0: soft weight 1/(1+(d/SOFT_D)^2) in full-disc rounds
-CREEP = os.environ.get("TITAN_CREEP", "1") == "1"         # fixed-point creep detection
+ANDERSON = True               # extrapolate the map expansion point between rounds
+USE_SEC = True                # secant-consistent residual
+SEC_R_FULL = 1.0   # secant disc radius in full-disc rounds
+SEC_FIRST = True    # secant also in round 1 (inner disc)
+CUT_FULL = 0.10     # full-disc distortion cut
+SOFT_D = 0.10         # >0: soft weight 1/(1+(d/SOFT_D)^2) in full-disc rounds
+CREEP = True         # fixed-point creep detection
 EXT_MAX = 10.0
-PARTIAL = os.environ.get("TITAN_PARTIAL", "1") == "1"   # slow machine: a partial round 2 rather than none
+PARTIAL = True   # slow machine: a partial round 2 rather than none
 N_PRED_R1 = 400                   # most predictions a round-1 robust fit used in the 2-core F2 practice runs
-FAST_ENV = os.environ.get("TITAN_FAST", "1")               # 1/0/auto: cheaper fits for 2-4 core machines      # secant-consistent residual (experiment)   # extrapolate the map expansion point between rounds
+FAST_ENV = "1"               # 1/0/auto: cheaper fits for 2-4 core machines
 SIGMA_STAT_K = 1.2
 # sigma floors in prior units: after >= 2 fine rounds (converged regime) and after a single round
 # converged floors: fitted leave-one-seed-out on 15 practice seeds (v4), then made somewhat more cautious
